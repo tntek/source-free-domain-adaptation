@@ -19,6 +19,7 @@ import src.methods.oh.difo_50 as DIFO_50
 
 import src.methods.oh.plue as PLUE
 import src.methods.oh.adacontrast as ADACONTRAST
+import src.methods.oh.spm as SPM
 import src.methods.oh.source as SOURCE
 from conf import cfg, load_cfg_from_args
 
@@ -106,6 +107,10 @@ if __name__ == "__main__":
     elif cfg.MODEL.METHOD == "adacontrast":
         print("using adacontrast method")
         acc = ADACONTRAST.train_target(cfg)
+
+    elif cfg.MODEL.METHOD == "spm":
+        print("using spm method")
+        acc = SPM.train_target(cfg)
 
     elif cfg.MODEL.METHOD == "source":
         print("training source model")
