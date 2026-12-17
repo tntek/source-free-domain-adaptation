@@ -221,6 +221,34 @@ _C.ADACONTRAST.CE_SUP_TYPE = "weak_strong" # ["weak_all", "weak_weak", "weak_str
 _C.ADACONTRAST.REFINE_METHOD = "nearest_neighbors"
 _C.ADACONTRAST.NUM_NEIGHBORS = 10
 
+# --------------------------------- SPM options ------------------------------ #
+# Shuffle PatchMix (ICIP'25), https://github.com/PrasannaPulakurthi/SPM
+_C.SPM = CfgNode()
+
+_C.SPM.LAMBDA_CLS = 1.0
+_C.SPM.LAMBDA_INS = 1.0
+_C.SPM.LAMBDA_DIV = 1.0
+_C.SPM.DIST_TYPE = "cosine"         # ["cosine", "euclidean"]
+_C.SPM.NUM_NEIGHBORS = 3
+_C.SPM.BANK_SIZE = -1               # kNN bank size; -1 = whole target set
+_C.SPM.QUEUE_SIZE = 16384           # MoCo negatives
+_C.SPM.MOMENTUM = 0.999
+_C.SPM.T_MOCO = 0.07
+_C.SPM.MIN_ITERATIONS = 3000        # train for at least this many iterations
+# Shuffle PatchMix augmentation
+_C.SPM.AUG_TYPE = "shuffle_patch_mix_o_all"  # [shuffle_patch_mix(_all), shuffle_patch_mix_o(_all), moco-v2]
+_C.SPM.PATCH_HEIGHT = 56            # ignored by the *_all variants (random patch size)
+_C.SPM.MIX_PROB = 0.8
+_C.SPM.ALPHA_SPM = 8.0
+_C.SPM.ALPHA_SPM_END = 0.0
+_C.SPM.ALPHA_SPM_MIN = 2.0
+_C.SPM.BETA_SPM = 2.0
+_C.SPM.CHANGE_ALPHA = True
+# Confidence-margin reweighting
+_C.SPM.REWEIGHTING = True
+_C.SPM.REWEIGHTING_TYPE = "cm_exp_m"  # [c, m, cm, cm_exp_m, cm_exp_c]
+_C.SPM.SCHEDULE = [250, 500]
+
 # --------------------------------- LCFD options ----------------------------- #
 _C.LCFD = CfgNode()
 
